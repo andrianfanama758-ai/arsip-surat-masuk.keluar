@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Register Surat Masuk & Keluar - Pemerintah Desa Cibeber</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; }
+    header { background: #0f766e; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.14); }
+    header h1 { margin: 0; font-size: 1.18rem; }
+    header p { margin: 4px 0 0; font-size: 0.84rem; opacity: 0.92; }
+    .tabs { display: flex; background: #ccfbf1; border-bottom: 2px solid #99f6e4; overflow-x: auto; }
+    .tab-btn { flex: 1; min-width: 120px; padding: 11px 8px; border: none; background: none; font-weight: bold; cursor: pointer; font-size: 0.82rem; color: #115e59; white-space: nowrap; }
+    .tab-btn.active { background: white; color: #0f766e; border-bottom: 3px solid #0f766e; }
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
+    .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .hidden { display: none !important; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #0f766e; }
+    input[readonly] { background: #f1f5f9; color: #334155; font-weight: 600; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row .form-group { flex: 1; min-width: 150px; }
+    button.btn-primary { width: 100%; padding: 12px; background: #0f766e; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    button.btn-primary:hover { background: #115e59; }
+    button.btn-success { padding: 8px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-print { padding: 8px 12px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-warning { padding: 8px 12px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-sm-lihat { padding: 4px 7px; background: #0f766e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-unduh { padding: 4px 7px; background: #15803d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-edit { padding: 4px 7px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-danger { padding: 4px 7px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; margin: 2px 0; }
+    .summary-box { background: #f0fdfa; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #0f766e; }
+    .summary-box p { margin: 4px 0; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.8rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; color: #1e293b; text-align: center; }
+    .table-responsive { overflow-x: auto; }
+    .badge { padding: 3px 7px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; display: inline-block; }
+    .badge-masuk { background: #dbeafe; color: #1e40af; }
+    .badge-keluar { background: #fef3c7; color: #92400e; }
+    .badge-file { background: #dcfce7; color: #166534; }
+    .badge-nofile { background: #f1f5f9; color: #64748b; }
+    .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; overflow-y: auto; }
+    .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 380px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; }
+    .modal-box.preview-box { max-width: 780px; text-align: left; }
+    .modal-box h3 { margin-top: 0; color: #0f766e; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .ttd-grid { display: none; }
+    .print-header { display: none; }
+    @media print {
+      body { background: white; }
+      header, .tabs, .no-print, .col-aksi { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; margin: 0; }
+      .print-header { display: block; text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-header h3 { margin: 0; font-size: 0.95rem; text-transform: uppercase; }
+      .print-header h2 { margin: 2px 0; font-size: 1.15rem; text-transform: uppercase; }
+      .print-header p { margin: 2px 0; font-size: 0.82rem; }
+      th, td { border: 1px solid #000 !important; padding: 5px 6px; font-size: 0.74rem; color: #000; }
+      .summary-box { background: #f8fafc !important; border: 1px solid #000 !important; border-left: 4px solid #000 !important; padding: 8px 10px !important; margin-top: 10px !important; page-break-inside: avoid; }
+      .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 28px; text-align: center; font-size: 0.82rem; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✉️ BUKU REGISTER SURAT MASUK & KELUAR DESA CIBEBER</h1>
+  <p>Sesuai Permendagri No. 47 Tahun 2016 • Kec. Kiarapedes, Kab. Purwakarta</p>
+  <div id="connStatus" class="status-conn offline">Menghubungkan ke Database Desa...</div>
+</header>
+
+<div class="tabs hidden" id="menuUtama">
+  <button class="tab-btn active" id="btn-masuk" onclick="pilihTab('masuk')">📥 Register Surat Masuk</button>
+  <button class="tab-btn" id="btn-keluar" onclick="pilihTab('keluar')">📤 Register Surat Keluar</button>
+  <button class="tab-btn" id="btn-pengaturan" onclick="pilihTab('pengaturan')">⚙️ Kop, TTD & Sandi</button>
+  <button class="tab-btn" style="color:#dc2626;" onclick="logoutSuratDesa()">🚪 Keluar</button>
+</div>
+<!-- LAYAR LOGIN UTAMA PERANGKAT DESA -->
+<div id="layarLoginUtama" style="max-width:400px; margin:30px auto; padding:22px; background:white; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-top:4px solid #0f766e;">
+  <h3 style="margin-top:0; color:#0f766e; text-align:center;">🔐 Login Register Surat Desa</h3>
+  <p style="font-size:0.84rem; color:#64748b; text-align:center; margin-top:-6px;">Masukkan Username dan Sandi untuk mengakses Buku Agenda Surat Desa Cibeber.</p>
+  <div class="form-group">
+    <label>Username</label>
+    <input type="text" id="loginUserSurat" placeholder="Masukkan username...">
+  </div>
+  <div class="form-group">
+    <label>Sandi / Password</label>
+    <input type="password" id="loginPassSurat" placeholder="Masukkan sandi..." onkeydown="if(event.key==='Enter') loginSuratDesa()">
+  </div>
+  <button class="btn-primary" onclick="loginSuratDesa()">🔓 Masuk ke Aplikasi</button>
+</div>
+
+<!-- MODAL SANDI PENGATURAN -->
+<div id="modalLogin" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔐 Akses Pengaturan Desa</h3>
+    <p style="font-size:0.85rem; color:#64748b; margin-bottom:15px;">Masukkan password admin untuk membuka menu pengaturan kop surat, pejabat, dan akun login.</p>
+    <input type="password" id="inputPassword" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') cekPassword()">
+    <div class="modal-actions">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupModal()">Batal</button>
+      <button style="background:#0f766e; color:white;" onclick="cekPassword()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRATINJAU & UNDUH ARSIP SURAT (PDF / FOTO) -->
+<div id="modalPreview" class="modal-overlay hidden">
+  <div class="modal-box preview-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px;">
+      <h3 style="margin:0;" id="judulPreviewArsip">📎 Pratinjau Arsip Surat</h3>
+      <button style="background:#dc2626; color:white; border:none; border-radius:4px; padding:5px 10px; cursor:pointer; font-weight:bold;" onclick="tutupPreview()">✕ Tutup</button>
+    </div>
+    <div id="isiPreviewArsip" style="text-align:center; max-height:70vh; overflow:auto; background:#f8fafc; padding:10px; border-radius:6px;"></div>
+    <div class="modal-actions" style="margin-top:12px;">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupPreview()">Tutup</button>
+      <button style="background:#15803d; color:white;" id="btnDownloadDariModal">⬇️ Unduh / Download File Arsip</button>
+    </div>
+  </div>
+</div>
+<div class="container hidden" id="kontainerUtama">
+  <!-- TAB 1: REGISTER SURAT MASUK -->
+  <div id="tab-masuk" class="card">
+    <div class="no-print">
+      <h3 style="margin-top:0; color:#0f766e;">📥 Pencatatan Surat Masuk (Sesuai Format Permendagri)</h3>
+      <p style="font-size:0.84rem; color:#64748b; margin-top:-6px;">Nomor urut agenda otomatis, dilengkapi unggahan arsip digital berupa <b>PDF</b> atau <b>Foto Surat</b>.</p>
+
+      <div class="row">
+        <div class="form-group">
+          <label>No. Urut Agenda (Otomatis)</label>
+          <input type="text" id="noAgendaMasuk" readonly>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Penerimaan Surat</label>
+          <input type="date" id="tglTerimaMasuk">
+        </div>
+        <div class="form-group">
+          <label>Tanggal Surat Masuk</label>
+          <input type="date" id="tglSuratMasuk">
+        </div>
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label>Nomor Surat Masuk</label>
+          <input type="text" id="nomorSuratMasuk" placeholder="Contoh: 005/124/Kec.Krp/2026">
+        </div>
+        <div class="form-group">
+          <label>Pengirim / Instansi Asal Surat</label>
+          <input type="text" id="pengirimMasuk" placeholder="Contoh: Camat Kiarapedes / DPMD Kab. Purwakarta">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Isi Singkat / Perihal Surat</label>
+        <input type="text" id="perihalMasuk" placeholder="Contoh: Undangan Rapat Koordinasi Evaluasi APBDes Tahun 2026">
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label>Ditujukan / Disposisi Kepada</label>
+          <select id="disposisiMasuk">
+            <option value="Kepala Desa Cibeber">Kepala Desa Cibeber</option>
+            <option value="Sekretaris Desa">Sekretaris Desa</option>
+            <option value="Kaur TU dan Umum">Kaur TU dan Umum</option>
+            <option value="Kaur Keuangan">Kaur Keuangan</option>
+            <option value="Kaur Perencanaan">Kaur Perencanaan</option>
+            <option value="Kasi Pemerintahan">Kasi Pemerintahan</option>
+            <option value="Kasi Kesejahteraan">Kasi Kesejahteraan</option>
+            <option value="Kasi Pelayanan">Kasi Pelayanan</option>
+            <option value="Arsip Kantor Desa">Arsip Kantor Desa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keterangan / Catatan Disposisi</label>
+          <input type="text" id="ketMasuk" placeholder="Contoh: Segera ditindaklanjuti / Hadir tepat waktu">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📎 Unggah Arsip Surat Masuk (PDF atau Foto JPG/PNG - Maks. 3 MB)</label>
+        <input type="file" id="fileArsipMasuk" accept=".pdf,image/*" onchange="prosesPilihFile(this, 'masuk')">
+        <small id="statusFileMasuk" style="color:#0f766e; font-weight:600; display:block; margin-top:4px;">Belum ada file dipilih (Opsional).</small>
+      </div>
+
+      <button class="btn-primary" id="btnSimpanMasuk" onclick="simpanSuratMasuk()">💾 Simpan ke Buku Register Surat Masuk</button>
+      <button class="btn-warning hidden" id="btnBatalEditMasuk" style="width:100%; margin-top:8px;" onclick="batalEditMasuk()">❌ Batal Edit</button>
+      <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    </div>
+    <!-- KOP & TABEL BUKU REGISTER SURAT MASUK -->
+    <div class="print-header">
+      <h3 class="kopPemda">PEMERINTAH KABUPATEN PURWAKARTA</h3>
+      <h3 class="kopKec">KECAMATAN KIARAPEDES</h3>
+      <h2 class="kopDesa">PEMERINTAH DESA CIBEBER</h2>
+      <p class="kopAlamat">Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta</p>
+      <hr style="border:1px solid #000; margin:6px 0;">
+      <h2 style="font-size:1.05rem;">BUKU AGENDA / REGISTER SURAT MASUK</h2>
+      <p id="subJudulCetakMasuk" style="font-weight:bold;"></p>
+    </div>
+
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">📋 Daftar Buku Agenda Surat Masuk</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-print" onclick="cetakAgenda('masuk')">🖨️ Cetak Buku Surat Masuk</button>
+        <button class="btn-success" onclick="exportCSVMasuk()">📥 Unduh Excel (CSV)</button>
+      </div>
+    </div>
+
+    <div class="row no-print" style="margin-top:12px;">
+      <div class="form-group">
+        <label>Filter Bulan Penerimaan</label>
+        <input type="month" id="filterBulanMasuk" onchange="renderTabelMasuk()">
+      </div>
+      <div class="form-group">
+        <label>Filter Status Arsip</label>
+        <select id="filterArsipMasuk" onchange="renderTabelMasuk()">
+          <option value="SEMUA">Semua Surat</option>
+          <option value="ADA">Ada File Arsip (PDF/Foto)</option>
+          <option value="KOSONG">Belum Ada File Arsip</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cari Nomor / Pengirim / Perihal</label>
+        <input type="text" id="cariMasuk" placeholder="Ketik kata kunci..." onkeyup="renderTabelMasuk()">
+      </div>
+   <div class="form-group">
+        <label>Tanggal Tanda Tangan Laporan (Manual)</label>
+        <input type="text" id="tglLaporanMasukManual" value="Cibeber, 31 Desember 2026">
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">No. Urut</th>
+            <th rowspan="2">Tanggal Penerimaan</th>
+            <th colspan="2">Surat Masuk</th>
+            <th rowspan="2">Pengirim / Instansi Asal</th>
+            <th rowspan="2">Isi Singkat / Perihal</th>
+            <th rowspan="2">Tujuan / Disposisi</th>
+            <th rowspan="2">Keterangan</th>
+            <th rowspan="2" class="col-aksi">Arsip Digital & Aksi</th>
+          </tr>
+          <tr>
+            <th>Nomor Surat</th>
+            <th>Tanggal Surat</th>
+          </tr>
+        </thead>
+        <tbody id="tabelMasuk">
+          <tr><td colspan="9" style="text-align:center;">Belum ada data surat masuk tercatat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-box" style="margin-top:12px;">
+      <p>Total Surat Masuk (Sesuai Filter): <strong id="totSuratMasuk">0</strong> Surat | Memiliki Arsip Digital (PDF/Foto): <strong id="totArsipMasuk" style="color:#0f766e;">0</strong> Surat</p>
+    </div>
+
+    <div class="ttd-grid">
+      <div>
+        <p style="margin:0;">Mengetahui,<br><strong>KEPALA DESA CIBEBER</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaKades">ASEP ANWAR SADAT</p>
+      </div>
+      <div>
+        <p style="margin:0;">Diperiksa Oleh,<br><strong>SEKRETARIS DESA CIBEBER</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaSekdes">ANDRIAN FANAMA</p>
+      </div>
+      <div>
+        <p style="margin:0;"><span class="ttdTglCetak">Cibeber, 2026</span><br><strong>KAUR TU DAN UMUM</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaKaur">SENDI RUKMANA</p>
+      </div>
+    </div>
+  </div>
+  <!-- TAB 2: REGISTER SURAT KELUAR -->
+  <div id="tab-keluar" class="card hidden">
+    <div class="no-print">
+      <h3 style="margin-top:0; color:#0f766e;">📤 Pencatatan Surat Keluar (Sesuai Format Permendagri)</h3>
+      <p style="font-size:0.84rem; color:#64748b; margin-top:-6px;">Nomor urut agenda & generator nomor surat desa otomatis, dilengkapi unggahan arsip surat jadi (<b>PDF</b> atau <b>Foto</b>).</p>
+
+      <div class="row">
+        <div class="form-group">
+          <label>No. Urut Agenda (Otomatis)</label>
+          <input type="text" id="noAgendaKeluar" readonly>
+        </div>
+        <div class="form-group">
+          <label>Kode Klasifikasi Surat (Permendagri)</label>
+          <select id="klasifikasiKeluar" onchange="buatNomorSuratKeluar()">
+            <option value="000">000 - Umum</option>
+            <option value="140" selected>140 - Pemerintahan Desa</option>
+            <option value="141">141 - Perangkat Desa & BPD</option>
+            <option value="300">300 - Keamanan & Ketertiban</option>
+            <option value="400">400 - Kesejahteraan Rakyat</option>
+            <option value="470">470 - Kependudukan & Catatan Sipil</option>
+            <option value="500">500 - Perekonomian & BUMDes</option>
+            <option value="600">600 - Pekerjaan Umum & Pembangunan</option>
+            <option value="900">900 - Keuangan Desa / APBDes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Surat Keluar</label>
+          <input type="date" id="tglSuratKeluar" onchange="buatNomorSuratKeluar()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>Nomor Surat Keluar (Otomatis / Bisa Diedit)</label>
+          <input type="text" id="nomorSuratKeluar" placeholder="Contoh: 140/001/Ds-Cbr/XII/2026">
+        </div>
+        <div class="form-group">
+          <label>Ditujukan Kepada (Instansi / Penerima)</label>
+          <input type="text" id="tujuanKeluar" placeholder="Contoh: Camat Kiarapedes / Ketua BPD Desa Cibeber">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Isi Singkat / Perihal Surat Keluar</label>
+        <input type="text" id="perihalKeluar" placeholder="Contoh: Penyampaian Laporan Realisasi APBDes Semester II Tahun 2026">
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label>Penanda Tangan Surat</label>
+          <select id="ttdSuratKeluar">
+            <option value="Kepala Desa Cibeber">Kepala Desa Cibeber</option>
+            <option value="a.n. Kepala Desa / Sekretaris Desa">a.n. Kepala Desa / Sekretaris Desa</option>
+            <option value="Kaur TU dan Umum">Kaur TU dan Umum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keterangan / Lampiran</label>
+          <input type="text" id="ketKeluar" placeholder="Contoh: 1 Berkas / Dikirim via Kurir">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📎 Unggah Arsip Surat Keluar Jadi (PDF atau Foto JPG/PNG - Maks. 3 MB)</label>
+        <input type="file" id="fileArsipKeluar" accept=".pdf,image/*" onchange="prosesPilihFile(this, 'keluar')">
+        <small id="statusFileKeluar" style="color:#0f766e; font-weight:600; display:block; margin-top:4px;">Belum ada file dipilih (Opsional).</small>
+      </div>
+
+      <button class="btn-primary" id="btnSimpanKeluar" onclick="simpanSuratKeluar()">💾 Simpan ke Buku Register Surat Keluar</button>
+      <button class="btn-warning hidden" id="btnBatalEditKeluar" style="width:100%; margin-top:8px;" onclick="batalEditKeluar()">❌ Batal Edit</button>
+      <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    </div>
+    <!-- KOP & TABEL BUKU REGISTER SURAT KELUAR -->
+    <div class="print-header">
+      <h3 class="kopPemda">PEMERINTAH KABUPATEN PURWAKARTA</h3>
+      <h3 class="kopKec">KECAMATAN KIARAPEDES</h3>
+      <h2 class="kopDesa">PEMERINTAH DESA CIBEBER</h2>
+      <p class="kopAlamat">Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta</p>
+      <hr style="border:1px solid #000; margin:6px 0;">
+      <h2 style="font-size:1.05rem;">BUKU AGENDA / REGISTER SURAT KELUAR</h2>
+      <p id="subJudulCetakKeluar" style="font-weight:bold;"></p>
+    </div>
+
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">📋 Daftar Buku Agenda Surat Keluar</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-print" onclick="cetakAgenda('keluar')">🖨️ Cetak Buku Surat Keluar</button>
+        <button class="btn-success" onclick="exportCSVKeluar()">📥 Unduh Excel (CSV)</button>
+      </div>
+    </div>
+
+    <div class="row no-print" style="margin-top:12px;">
+      <div class="form-group">
+        <label>Filter Bulan Surat</label>
+        <input type="month" id="filterBulanKeluar" onchange="renderTabelKeluar()">
+      </div>
+      <div class="form-group">
+        <label>Filter Status Arsip</label>
+        <select id="filterArsipKeluar" onchange="renderTabelKeluar()">
+          <option value="SEMUA">Semua Surat</option>
+          <option value="ADA">Ada File Arsip (PDF/Foto)</option>
+          <option value="KOSONG">Belum Ada File Arsip</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cari Nomor / Tujuan / Perihal</label>
+        <input type="text" id="cariKeluar" placeholder="Ketik kata kunci..." onkeyup="renderTabelKeluar()">
+      </div>
+    <div class="form-group">
+        <label>Tanggal Tanda Tangan Laporan (Manual)</label>
+        <input type="text" id="tglLaporanKeluarManual" value="Cibeber, 31 Desember 2026">
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">No. Urut</th>
+            <th rowspan="2">Kode Klasifikasi</th>
+            <th colspan="2">Surat Keluar</th>
+            <th rowspan="2">Ditujukan Kepada</th>
+            <th rowspan="2">Isi Singkat / Perihal</th>
+            <th rowspan="2">Penanda Tangan</th>
+            <th rowspan="2">Keterangan</th>
+            <th rowspan="2" class="col-aksi">Arsip Digital & Aksi</th>
+          </tr>
+          <tr>
+            <th>Nomor Surat</th>
+            <th>Tanggal Surat</th>
+          </tr>
+        </thead>
+        <tbody id="tabelKeluar">
+          <tr><td colspan="9" style="text-align:center;">Belum ada data surat keluar tercatat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-box" style="margin-top:12px;">
+      <p>Total Surat Keluar (Sesuai Filter): <strong id="totSuratKeluar">0</strong> Surat | Memiliki Arsip Digital (PDF/Foto): <strong id="totArsipKeluar" style="color:#0f766e;">0</strong> Surat</p>
+    </div>
+
+    <div class="ttd-grid">
+      <div>
+        <p style="margin:0;">Mengetahui,<br><strong>KEPALA DESA CIBEBER</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaKades">ASEP ANWAR SADAT</p>
+      </div>
+      <div>
+        <p style="margin:0;">Diperiksa Oleh,<br><strong>SEKRETARIS DESA CIBEBER</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaSekdes">ANDRIAN FANAMA</p>
+      </div>
+      <div>
+        <p style="margin:0;"><span class="ttdTglCetak">Cibeber, 2026</span><br><strong>KAUR TU DAN UMUM</strong></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" class="ttdNamaKaur">SENDI RUKMANA</p>
+      </div>
+    </div>
+  </div>
+  <!-- TAB 3: PENGATURAN KOP SURAT, PEJABAT PENANDA TANGAN & SANDI -->
+  <div id="tab-pengaturan" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin-top:0;">🏛️ Pengaturan Kop Laporan & Pejabat Desa Cibeber</h3>
+      <button class="btn-warning" onclick="kunciPengaturan()">🔒 Kunci</button>
+    </div>
+    <p style="font-size:0.84rem; color:#64748b;">Perubahan nama pejabat, kode singkatan desa pada nomor surat, atau kop laporan akan langsung diterapkan secara otomatis.</p>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Kabupaten</label>
+        <input type="text" id="setPemda" value="PEMERINTAH KABUPATEN PURWAKARTA">
+      </div>
+      <div class="form-group">
+        <label>Nama Kecamatan</label>
+        <input type="text" id="setKec" value="KECAMATAN KIARAPEDES">
+      </div>
+      <div class="form-group">
+        <label>Nama Pemerintah Desa</label>
+        <input type="text" id="setDesa" value="PEMERINTAH DESA CIBEBER">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group" style="flex:2;">
+        <label>Alamat Kantor Desa</label>
+        <input type="text" id="setAlamat" value="Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta">
+      </div>
+      <div class="form-group">
+        <label>Kode Desa pada Nomor Surat</label>
+        <input type="text" id="setKodeDesa" value="Ds-Cbr">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Kepala Desa Cibeber</label>
+        <input type="text" id="setNamaKades" value="ASEP ANWAR SADAT">
+      </div>
+      <div class="form-group">
+        <label>Sekretaris Desa Cibeber</label>
+        <input type="text" id="setNamaSekdes" value="ANDRIAN FANAMA">
+      </div>
+      <div class="form-group">
+        <label>Kaur TU dan Umum (Petugas Register)</label>
+        <input type="text" id="setNamaKaur" value="SENDI RUKMANA">
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="simpanPengaturanDesa()">💾 Simpan Pengaturan Kop & Pejabat</button>
+
+    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0;">👤 Pengaturan Username & Sandi Login Aplikasi</h3>
+    <div class="row">
+      <div class="form-group">
+        <label>Username Login</label>
+        <input type="text" id="setUserLogin" value="suratdesa">
+      </div>
+      <div class="form-group">
+        <label>Sandi / Password Login</label>
+        <input type="text" id="setPassLogin" value="1234">
+      </div>
+    </div>
+    <button class="btn-primary" style="background:#0284c7; margin-bottom:10px;" onclick="simpanUserLoginSurat()">💾 Simpan Username & Sandi Login</button>
+
+    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0;">🔑 Ganti Password Admin Pengaturan</h3>
+    <div class="form-group">
+      <label>Password Admin Baru</label>
+      <input type="text" id="passwordBaru" placeholder="Masukkan password admin baru...">
+    </div>
+    <button class="btn-primary" style="background:#334155;" onclick="gantiPasswordSurat()">🔄 Simpan Password Admin Baru</button>
+  </div>
+</div>
+ <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script>
+    const FIREBASE_DATABASE_URL = "https://desa-cibeber-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
+  let db = null;
+  let semuaMasuk = [];
+  let semuaKeluar = [];
+  let keyEditMasuk = null;
+  let keyEditKeluar = null;
+  let passwordAdmin = "surat123";
+  let pengaturanTerbuka = false;
+
+  let fileSementaraMasuk = null;
+  let fileSementaraKeluar = null;
+
+  let cfgDesa = {
+    pemda: "PEMERINTAH KABUPATEN PURWAKARTA",
+    kec: "KECAMATAN KIARAPEDES",
+    desa: "PEMERINTAH DESA CIBEBER",
+    alamat: "Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta",
+    kodeDesa: "Ds-Cbr",
+    kades: "ASEP ANWAR SADAT",
+    sekdes: "ANDRIAN FANAMA",
+    kaur: "SENDI RUKMANA"
+  };
+
+  let akunUserSurat = {
+    user: "suratdesa",
+    pass: "1234"
+  };
+  const now = new Date();
+  const tglHariIni = now.toISOString().slice(0, 10);
+  const bulanIni = now.toISOString().slice(0, 7);
+  const tahunIni = now.getFullYear();
+
+  document.getElementById('tglTerimaMasuk').value = tglHariIni;
+  document.getElementById('tglSuratMasuk').value = tglHariIni;
+  document.getElementById('tglSuratKeluar').value = tglHariIni;
+  document.getElementById('filterBulanMasuk').value = bulanIni;
+  document.getElementById('filterBulanKeluar').value = bulanIni;
+  if (document.getElementById('tglLaporanMasukManual')) {
+    document.getElementById('tglLaporanMasukManual').value = `Cibeber, 31 Desember ${tahunIni}`;
+  }
+  if (document.getElementById('tglLaporanKeluarManual')) {
+    document.getElementById('tglLaporanKeluarManual').value = `Cibeber, 31 Desember ${tahunIni}`;
+  }
+
+  function loginSuratDesa() {
+    const u = document.getElementById('loginUserSurat').value.trim();
+    const p = document.getElementById('loginPassSurat').value.trim();
+    if (u === akunUserSurat.user && p === akunUserSurat.pass) {
+      localStorage.setItem('surat_cibeber_login', '1');
+      document.getElementById('loginUserSurat').value = "";
+      document.getElementById('loginPassSurat').value = "";
+      document.getElementById('layarLoginUtama').classList.add('hidden');
+      document.getElementById('kontainerUtama').classList.remove('hidden');
+      document.getElementById('menuUtama').classList.remove('hidden');
+    } else {
+      alert("❌ Username atau Sandi Register Surat Desa salah!");
+    }
+  }
+
+  function logoutSuratDesa() {
+    if (confirm("Keluar dari aplikasi Buku Register Surat Desa?")) {
+      localStorage.removeItem('surat_cibeber_login');
+      pengaturanTerbuka = false;
+      document.getElementById('kontainerUtama').classList.add('hidden');
+      document.getElementById('menuUtama').classList.add('hidden');
+      document.getElementById('layarLoginUtama').classList.remove('hidden');
+    }
+  }
+  window.onload = function() {
+    if (localStorage.getItem('surat_cibeber_login') === '1') {
+      document.getElementById('layarLoginUtama').classList.add('hidden');
+      document.getElementById('kontainerUtama').classList.remove('hidden');
+      document.getElementById('menuUtama').classList.remove('hidden');
+    } else {
+      document.getElementById('menuUtama').classList.add('hidden');
+    }
+
+    try {
+      firebase.initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
+      db = firebase.database();
+
+      db.ref(".info/connected").on("value", (snap) => {
+        const statusEl = document.getElementById('connStatus');
+        if (snap.val() === true) {
+          statusEl.innerText = "🟢 Terhubung ke Server Desa Cibeber (Online)";
+          statusEl.className = "status-conn online";
+        } else {
+          statusEl.innerText = "🔴 Mode Offline (Cek Koneksi Internet)";
+          statusEl.className = "status-conn offline";
+        }
+      });
+
+      // Sinkronisasi pengaturan kop, pejabat penanda tangan, kode desa, user & sandi
+      db.ref('pengaturan_surat_desa').on('value', (snap) => {
+        if (snap.exists()) {
+          const cfg = snap.val();
+          cfgDesa.pemda = cfg.pemda || cfgDesa.pemda;
+          cfgDesa.kec = cfg.kec || cfgDesa.kec;
+          cfgDesa.desa = cfg.desa || cfgDesa.desa;
+          cfgDesa.alamat = cfg.alamat || cfgDesa.alamat;
+          cfgDesa.kodeDesa = cfg.kodeDesa || cfgDesa.kodeDesa;
+          cfgDesa.kades = cfg.kades || cfgDesa.kades;
+          cfgDesa.sekdes = cfg.sekdes || cfgDesa.sekdes;
+          cfgDesa.kaur = cfg.kaur || cfgDesa.kaur;
+          if (cfg.password) passwordAdmin = cfg.password;
+
+          if (cfg.akunUser) {
+            akunUserSurat.user = cfg.akunUser.user || "suratdesa";
+            akunUserSurat.pass = cfg.akunUser.pass || "1234";
+            document.getElementById('setUserLogin').value = akunUserSurat.user;
+            document.getElementById('setPassLogin').value = akunUserSurat.pass;
+          }
+
+          document.getElementById('setPemda').value = cfgDesa.pemda;
+          document.getElementById('setKec').value = cfgDesa.kec;
+          document.getElementById('setDesa').value = cfgDesa.desa;
+          document.getElementById('setAlamat').value = cfgDesa.alamat;
+          document.getElementById('setKodeDesa').value = cfgDesa.kodeDesa;
+          document.getElementById('setNamaKades').value = cfgDesa.kades;
+          document.getElementById('setNamaSekdes').value = cfgDesa.sekdes;
+          document.getElementById('setNamaKaur').value = cfgDesa.kaur;
+          terapkanKopDanTTD();
+          buatNomorSuratKeluar();
+        }
+      });
+      // Sinkronisasi data Surat Masuk real-time
+      db.ref('surat_masuk_cibeber').on('value', (snapshot) => {
+        semuaMasuk = [];
+        snapshot.forEach((child) => {
+          semuaMasuk.push({ key: child.key, ...child.val() });
+        });
+        renderSemua();
+      });
+
+      // Sinkronisasi data Surat Keluar real-time
+      db.ref('surat_keluar_cibeber').on('value', (snapshot) => {
+        semuaKeluar = [];
+        snapshot.forEach((child) => {
+          semuaKeluar.push({ key: child.key, ...child.val() });
+        });
+        renderSemua();
+      });
+
+    } catch (e) {
+      alert("Gagal menghubungkan ke Firebase: " + e.message);
+    }
+  };
+
+  function renderSemua() {
+    if (!keyEditMasuk) {
+      document.getElementById('noAgendaMasuk').value = buatAgendaKosong(semuaMasuk);
+    }
+    if (!keyEditKeluar) {
+      document.getElementById('noAgendaKeluar').value = buatAgendaKosong(semuaKeluar);
+      buatNomorSuratKeluar();
+    }
+    renderTabelMasuk();
+    renderTabelKeluar();
+  }
+  function terapkanKopDanTTD() {
+    document.querySelectorAll('.kopPemda').forEach(el => el.innerText = cfgDesa.pemda);
+    document.querySelectorAll('.kopKec').forEach(el => el.innerText = cfgDesa.kec);
+    document.querySelectorAll('.kopDesa').forEach(el => el.innerText = cfgDesa.desa);
+    document.querySelectorAll('.kopAlamat').forEach(el => el.innerText = cfgDesa.alamat);
+    document.querySelectorAll('.ttdNamaKades').forEach(el => el.innerText = cfgDesa.kades);
+    document.querySelectorAll('.ttdNamaSekdes').forEach(el => el.innerText = cfgDesa.sekdes);
+    document.querySelectorAll('.ttdNamaKaur').forEach(el => el.innerText = cfgDesa.kaur);
+  }
+
+  function buatAgendaKosong(daftar) {
+    const terpakai = new Set();
+    daftar.forEach(item => {
+      const num = parseInt(item.noAgenda, 10);
+      if (!isNaN(num) && num > 0) terpakai.add(num);
+    });
+    let urut = 1;
+    while (terpakai.has(urut)) {
+      urut++;
+    }
+    return String(urut).padStart(3, '0');
+  }
+
+  function angkaKeRomawi(bln) {
+    const romawi = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    return romawi[bln - 1] || "I";
+  }
+
+  function buatNomorSuratKeluar() {
+    if (keyEditKeluar) return;
+    const klas = document.getElementById('klasifikasiKeluar').value || "140";
+    const urut = document.getElementById('noAgendaKeluar').value || buatAgendaKosong(semuaKeluar);
+    const tgl = document.getElementById('tglSuratKeluar').value;
+    let bln = now.getMonth() + 1;
+    let thn = now.getFullYear();
+    if (tgl) {
+      const parts = tgl.split('-');
+      thn = parts[0];
+      bln = parseInt(parts[1], 10) || bln;
+    }
+    document.getElementById('nomorSuratKeluar').value = `${klas}/${urut}/${cfgDesa.kodeDesa}/${angkaKeRomawi(bln)}/${thn}`;
+  }
+  function pilihTab(nama) {
+    if (nama !== 'pengaturan') {
+      tampilkanTab(nama);
+      renderSemua();
+      return;
+    }
+    if (pengaturanTerbuka) {
+      tampilkanTab('pengaturan');
+    } else {
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('modalLogin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputPassword').focus(), 100);
+    }
+  }
+
+  function tutupModal() {
+    document.getElementById('modalLogin').classList.add('hidden');
+  }
+
+  function cekPassword() {
+    const input = document.getElementById('inputPassword').value;
+    if (input === passwordAdmin) {
+      pengaturanTerbuka = true;
+      document.getElementById('btn-pengaturan').innerText = "⚙️ Kop, TTD & Sandi";
+      tutupModal();
+      tampilkanTab('pengaturan');
+    } else {
+      alert("❌ Password pengaturan salah!");
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('inputPassword').focus();
+    }
+  }
+
+  function kunciPengaturan() {
+    pengaturanTerbuka = false;
+    document.getElementById('btn-pengaturan').innerText = "🔒 Kop, TTD & Sandi";
+    tampilkanTab('masuk');
+  }
+
+  function tampilkanTab(nama) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    ['tab-masuk', 'tab-keluar', 'tab-pengaturan'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById('btn-' + nama).classList.add('active');
+    document.getElementById('tab-' + nama).classList.remove('hidden');
+  }
+  function simpanPengaturanDesa() {
+    if (!db) return alert("Server belum terhubung!");
+    db.ref('pengaturan_surat_desa').update({
+      pemda: document.getElementById('setPemda').value.trim(),
+      kec: document.getElementById('setKec').value.trim(),
+      desa: document.getElementById('setDesa').value.trim(),
+      alamat: document.getElementById('setAlamat').value.trim(),
+      kodeDesa: document.getElementById('setKodeDesa').value.trim() || "Ds-Cbr",
+      kades: document.getElementById('setNamaKades').value.trim(),
+      sekdes: document.getElementById('setNamaSekdes').value.trim(),
+      kaur: document.getElementById('setNamaKaur').value.trim()
+    }).then(() => {
+      alert("✅ Pengaturan kop surat, kode desa & pejabat penanda tangan berhasil disimpan!");
+    });
+  }
+
+  function simpanUserLoginSurat() {
+    if (!db) return alert("Server belum terhubung!");
+    const u = document.getElementById('setUserLogin').value.trim();
+    const p = document.getElementById('setPassLogin').value.trim();
+    if (!u || p.length < 4) {
+      return alert("Username wajib diisi dan Sandi minimal 4 karakter!");
+    }
+    db.ref('pengaturan_surat_desa').update({
+      akunUser: { user: u, pass: p }
+    }).then(() => {
+      alert("✅ Username & Sandi login aplikasi berhasil diperbarui!");
+    });
+  }
+
+  function gantiPasswordSurat() {
+    if (!db) return alert("Server belum terhubung!");
+    const passBaru = document.getElementById('passwordBaru').value.trim();
+    if (passBaru.length < 4) {
+      return alert("Password admin minimal 4 karakter!");
+    }
+    db.ref('pengaturan_surat_desa').update({
+      password: passBaru
+    }).then(() => {
+      passwordAdmin = passBaru;
+      document.getElementById('passwordBaru').value = "";
+      alert("✅ Password admin pengaturan berhasil diubah!");
+    });
+  }
+  function prosesPilihFile(inputEl, jenis) {
+    const file = inputEl.files[0];
+    const statusEl = document.getElementById(jenis === 'masuk' ? 'statusFileMasuk' : 'statusFileKeluar');
+
+    if (!file) {
+      if (jenis === 'masuk') fileSementaraMasuk = null;
+      else fileSementaraKeluar = null;
+      statusEl.innerText = "Belum ada file dipilih (Opsional).";
+      return;
+    }
+
+    if (file.size > 3.5 * 1024 * 1024) {
+      alert("❌ Ukuran file terlalu besar! Maksimal ukuran file PDF/Foto adalah 3 MB.");
+      inputEl.value = "";
+      return;
+    }
+
+    statusEl.innerText = "⏳ Memproses file arsip...";
+
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1100;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round(h * (maxW / w));
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+          const paketFile = {
+            nama: file.name.replace(/\.[^/.]+$/, "") + ".jpg",
+            tipe: "image/jpeg",
+            data: dataUrl
+          };
+          if (jenis === 'masuk') fileSementaraMasuk = paketFile;
+          else fileSementaraKeluar = paketFile;
+          statusEl.innerText = `✅ Siap diunggah: ${paketFile.nama} (Foto Terkompresi)`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const paketFile = {
+          nama: file.name,
+          tipe: file.type || "application/pdf",
+          data: e.target.result
+        };
+        if (jenis === 'masuk') fileSementaraMasuk = paketFile;
+        else fileSementaraKeluar = paketFile;
+        statusEl.innerText = `✅ Siap diunggah: ${paketFile.nama} (${(file.size / 1024).toFixed(0)} KB)`;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+  function simpanSuratMasuk() {
+    if (!db) return alert("Server belum terhubung!");
+
+    const noAgenda = document.getElementById('noAgendaMasuk').value.trim();
+    const tglTerima = document.getElementById('tglTerimaMasuk').value;
+    const tglSurat = document.getElementById('tglSuratMasuk').value;
+    const nomorSurat = document.getElementById('nomorSuratMasuk').value.trim();
+    const pengirim = document.getElementById('pengirimMasuk').value.trim();
+    const perihal = document.getElementById('perihalMasuk').value.trim();
+    const disposisi = document.getElementById('disposisiMasuk').value;
+    const keterangan = document.getElementById('ketMasuk').value.trim();
+
+    if (!tglTerima || !nomorSurat || !pengirim || !perihal) {
+      return alert("Tanggal Penerimaan, Nomor Surat, Pengirim, dan Perihal wajib diisi!");
+    }
+
+    const dataKirim = {
+      noAgenda,
+      tglTerima,
+      bulanTerima: tglTerima.slice(0, 7),
+      tglSurat,
+      nomorSurat,
+      pengirim,
+      perihal,
+      disposisi,
+      keterangan
+    };
+
+    if (fileSementaraMasuk) {
+      dataKirim.arsipNama = fileSementaraMasuk.nama;
+      dataKirim.arsipTipe = fileSementaraMasuk.tipe;
+      dataKirim.arsipData = fileSementaraMasuk.data;
+    }
+
+    const aksi = keyEditMasuk
+      ? db.ref('surat_masuk_cibeber/' + keyEditMasuk).update(dataKirim)
+      : db.ref('surat_masuk_cibeber').push(dataKirim);
+
+    aksi.then(() => {
+      alert(keyEditMasuk ? "✅ Perubahan Surat Masuk berhasil disimpan!" : `✅ Surat Masuk No. Agenda ${noAgenda} berhasil dicatat!`);
+      batalEditMasuk();
+    }).catch((err) => {
+      alert("Gagal menyimpan Surat Masuk: " + err.message);
+    });
+  }
+  function mulaiEditMasuk(key) {
+    const item = semuaMasuk.find(s => s.key === key);
+    if (!item) return;
+
+    keyEditMasuk = key;
+    fileSementaraMasuk = null;
+    document.getElementById('noAgendaMasuk').value = item.noAgenda;
+    document.getElementById('tglTerimaMasuk').value = item.tglTerima || "";
+    document.getElementById('tglSuratMasuk').value = item.tglSurat || "";
+    document.getElementById('nomorSuratMasuk').value = item.nomorSurat || "";
+    document.getElementById('pengirimMasuk').value = item.pengirim || "";
+    document.getElementById('perihalMasuk').value = item.perihal || "";
+    document.getElementById('disposisiMasuk').value = item.disposisi || "Kepala Desa Cibeber";
+    document.getElementById('ketMasuk').value = item.keterangan || "";
+    document.getElementById('fileArsipMasuk').value = "";
+    document.getElementById('statusFileMasuk').innerText = item.arsipNama
+      ? `📎 File tersimpan saat ini: ${item.arsipNama} (Pilih file baru jika ingin mengganti)`
+      : "Belum ada file arsip tersimpan.";
+
+    const btn = document.getElementById('btnSimpanMasuk');
+    btn.innerText = "💾 Simpan Perubahan Surat Masuk";
+    btn.style.background = "#d97706";
+    document.getElementById('btnBatalEditMasuk').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function batalEditMasuk() {
+    keyEditMasuk = null;
+    fileSementaraMasuk = null;
+    document.getElementById('noAgendaMasuk').value = buatAgendaKosong(semuaMasuk);
+    document.getElementById('nomorSuratMasuk').value = "";
+    document.getElementById('pengirimMasuk').value = "";
+    document.getElementById('perihalMasuk').value = "";
+    document.getElementById('ketMasuk').value = "";
+    document.getElementById('fileArsipMasuk').value = "";
+    document.getElementById('statusFileMasuk').innerText = "Belum ada file dipilih (Opsional).";
+
+    const btn = document.getElementById('btnSimpanMasuk');
+    btn.innerText = "💾 Simpan ke Buku Register Surat Masuk";
+    btn.style.background = "#0f766e";
+    document.getElementById('btnBatalEditMasuk').classList.add('hidden');
+  }
+  function simpanSuratKeluar() {
+    if (!db) return alert("Server belum terhubung!");
+
+    const noAgenda = document.getElementById('noAgendaKeluar').value.trim();
+    const klasifikasi = document.getElementById('klasifikasiKeluar').value;
+    const tglSurat = document.getElementById('tglSuratKeluar').value;
+    const nomorSurat = document.getElementById('nomorSuratKeluar').value.trim();
+    const tujuan = document.getElementById('tujuanKeluar').value.trim();
+    const perihal = document.getElementById('perihalKeluar').value.trim();
+    const penandaTangan = document.getElementById('ttdSuratKeluar').value;
+    const keterangan = document.getElementById('ketKeluar').value.trim();
+
+    if (!tglSurat || !nomorSurat || !tujuan || !perihal) {
+      return alert("Tanggal Surat, Nomor Surat, Tujuan, dan Perihal wajib diisi!");
+    }
+
+    const dataKirim = {
+      noAgenda,
+      klasifikasi,
+      tglSurat,
+      bulanSurat: tglSurat.slice(0, 7),
+      nomorSurat,
+      tujuan,
+      perihal,
+      penandaTangan,
+      keterangan
+    };
+
+    if (fileSementaraKeluar) {
+      dataKirim.arsipNama = fileSementaraKeluar.nama;
+      dataKirim.arsipTipe = fileSementaraKeluar.tipe;
+      dataKirim.arsipData = fileSementaraKeluar.data;
+    }
+
+    const aksi = keyEditKeluar
+      ? db.ref('surat_keluar_cibeber/' + keyEditKeluar).update(dataKirim)
+      : db.ref('surat_keluar_cibeber').push(dataKirim);
+
+    aksi.then(() => {
+      alert(keyEditKeluar ? "✅ Perubahan Surat Keluar berhasil disimpan!" : `✅ Surat Keluar No. Agenda ${noAgenda} berhasil dicatat!`);
+      batalEditKeluar();
+    }).catch((err) => {
+      alert("Gagal menyimpan Surat Keluar: " + err.message);
+    });
+  }
+  function lihatArsip(jenis, key) {
+    const sumber = jenis === 'masuk' ? semuaMasuk : semuaKeluar;
+    const item = sumber.find(s => s.key === key);
+    if (!item || !item.arsipData) return alert("File arsip tidak ditemukan pada surat ini.");
+
+    document.getElementById('judulPreviewArsip').innerText = `📎 Arsip: ${item.arsipNama || item.nomorSurat}`;
+    const wadah = document.getElementById('isiPreviewArsip');
+
+    if ((item.arsipTipe || "").includes("pdf") || (item.arsipData || "").startsWith("data:application/pdf")) {
+      wadah.innerHTML = `<iframe src="${item.arsipData}" style="width:100%; height:62vh; border:none;"></iframe>`;
+    } else {
+      wadah.innerHTML = `<img src="${item.arsipData}" alt="Arsip Surat" style="max-width:100%; max-height:65vh; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">`;
+    }
+
+    document.getElementById('btnDownloadDariModal').onclick = function() {
+      unduhArsip(jenis, key);
+    };
+    document.getElementById('modalPreview').classList.remove('hidden');
+  }
+
+  function tutupPreview() {
+    document.getElementById('modalPreview').classList.add('hidden');
+    document.getElementById('isiPreviewArsip').innerHTML = "";
+  }
+
+  function unduhArsip(jenis, key) {
+    const sumber = jenis === 'masuk' ? semuaMasuk : semuaKeluar;
+    const item = sumber.find(s => s.key === key);
+    if (!item || !item.arsipData) return alert("File arsip tidak tersedia untuk diunduh.");
+
+    const link = document.createElement("a");
+    link.href = item.arsipData;
+    link.download = item.arsipNama || `Arsip_${jenis}_${item.noAgenda}.jpg`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+  function renderTabelMasuk() {
+    const tbody = document.getElementById('tabelMasuk');
+    if (!tbody) return;
+
+    const filterBulan = document.getElementById('filterBulanMasuk').value;
+    const filterArsip = document.getElementById('filterArsipMasuk').value;
+    const keyword = document.getElementById('cariMasuk').value.toLowerCase();
+
+    const filtered = semuaMasuk.filter(item => {
+      const cocokBulan = !filterBulan || (item.bulanTerima === filterBulan);
+      const punyaFile = Boolean(item.arsipData);
+      const cocokArsip = filterArsip === "SEMUA" || (filterArsip === "ADA" && punyaFile) || (filterArsip === "KOSONG" && !punyaFile);
+      const cocokCari = !keyword ||
+        (item.nomorSurat || "").toLowerCase().includes(keyword) ||
+        (item.pengirim || "").toLowerCase().includes(keyword) ||
+        (item.perihal || "").toLowerCase().includes(keyword);
+      return cocokBulan && cocokArsip && cocokCari;
+    });
+
+    filtered.sort((a, b) => (parseInt(a.noAgenda) || 0) - (parseInt(b.noAgenda) || 0));
+
+    let jmlArsip = 0;
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data surat masuk pada filter ini.</td></tr>`;
+    } else {
+      filtered.forEach(item => {
+        const adaFile = Boolean(item.arsipData);
+        if (adaFile) jmlArsip++;
+
+        const tombolArsip = adaFile
+          ? `<button type="button" class="btn-sm-lihat" onclick="lihatArsip('masuk','${item.key}')">👁️ Lihat</button>
+             <button type="button" class="btn-sm-unduh" onclick="unduhArsip('masuk','${item.key}')">⬇️ Unduh</button><br>`
+          : `<span class="badge badge-nofile">Tanpa File</span><br>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td style="text-align:center;"><strong>${item.noAgenda}</strong></td>
+            <td>${item.tglTerima || '-'}</td>
+            <td><strong>${item.nomorSurat}</strong></td>
+            <td>${item.tglSurat || '-'}</td>
+            <td>${item.pengirim}</td>
+            <td>${item.perihal}</td>
+            <td><span class="badge badge-masuk">${item.disposisi}</span></td>
+            <td>${item.keterangan || '-'}</td>
+            <td class="col-aksi">
+              ${tombolArsip}
+              <button type="button" class="btn-sm-edit" onclick="mulaiEditMasuk('${item.key}')">✏️ Edit</button>
+              <button type="button" class="btn-danger" onclick="hapusSurat('masuk','${item.key}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('totSuratMasuk').innerText = filtered.length;
+    document.getElementById('totArsipMasuk').innerText = jmlArsip;
+  }
+  function renderTabelKeluar() {
+    const tbody = document.getElementById('tabelKeluar');
+    if (!tbody) return;
+
+    const filterBulan = document.getElementById('filterBulanKeluar').value;
+    const filterArsip = document.getElementById('filterArsipKeluar').value;
+    const keyword = document.getElementById('cariKeluar').value.toLowerCase();
+
+    const filtered = semuaKeluar.filter(item => {
+      const cocokBulan = !filterBulan || (item.bulanSurat === filterBulan);
+      const punyaFile = Boolean(item.arsipData);
+      const cocokArsip = filterArsip === "SEMUA" || (filterArsip === "ADA" && punyaFile) || (filterArsip === "KOSONG" && !punyaFile);
+      const cocokCari = !keyword ||
+        (item.nomorSurat || "").toLowerCase().includes(keyword) ||
+        (item.tujuan || "").toLowerCase().includes(keyword) ||
+        (item.perihal || "").toLowerCase().includes(keyword);
+      return cocokBulan && cocokArsip && cocokCari;
+    });
+
+    filtered.sort((a, b) => (parseInt(a.noAgenda) || 0) - (parseInt(b.noAgenda) || 0));
+
+    let jmlArsip = 0;
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data surat keluar pada filter ini.</td></tr>`;
+    } else {
+      filtered.forEach(item => {
+        const adaFile = Boolean(item.arsipData);
+        if (adaFile) jmlArsip++;
+
+        const tombolArsip = adaFile
+          ? `<button type="button" class="btn-sm-lihat" onclick="lihatArsip('keluar','${item.key}')">👁️ Lihat</button>
+             <button type="button" class="btn-sm-unduh" onclick="unduhArsip('keluar','${item.key}')">⬇️ Unduh</button><br>`
+          : `<span class="badge badge-nofile">Tanpa File</span><br>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td style="text-align:center;"><strong>${item.noAgenda}</strong></td>
+            <td style="text-align:center;"><span class="badge badge-keluar">${item.klasifikasi || '-'}</span></td>
+            <td><strong>${item.nomorSurat}</strong></td>
+            <td>${item.tglSurat || '-'}</td>
+            <td>${item.tujuan}</td>
+            <td>${item.perihal}</td>
+            <td>${item.penandaTangan || '-'}</td>
+            <td>${item.keterangan || '-'}</td>
+            <td class="col-aksi">
+              ${tombolArsip}
+              <button type="button" class="btn-sm-edit" onclick="mulaiEditKeluar('${item.key}')">✏️ Edit</button>
+              <button type="button" class="btn-danger" onclick="hapusSurat('keluar','${item.key}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('totSuratKeluar').innerText = filtered.length;
+    document.getElementById('totArsipKeluar').innerText = jmlArsip;
+  }
+  function cetakAgenda(jenis) {
+    if (jenis === 'masuk') {
+      const bln = document.getElementById('filterBulanMasuk').value || "Semua Periode";
+      const tglTtd = document.getElementById('tglLaporanMasukManual')
+        ? document.getElementById('tglLaporanMasukManual').value.trim()
+        : `Cibeber, ${new Date().toLocaleDateString('id-ID')}`;
+      document.getElementById('subJudulCetakMasuk').innerText = `Periode Bulan: ${bln}`;
+      document.querySelectorAll('.ttdTglCetak').forEach(el => el.innerText = tglTtd);
+    } else {
+      const bln = document.getElementById('filterBulanKeluar').value || "Semua Periode";
+      const tglTtd = document.getElementById('tglLaporanKeluarManual')
+        ? document.getElementById('tglLaporanKeluarManual').value.trim()
+        : `Cibeber, ${new Date().toLocaleDateString('id-ID')}`;
+      document.getElementById('subJudulCetakKeluar').innerText = `Periode Bulan: ${bln}`;
+      document.querySelectorAll('.ttdTglCetak').forEach(el => el.innerText = tglTtd);
+    }
+    window.print();
+  }
+
+  function hapusSurat(jenis, key) {
+    const path = jenis === 'masuk' ? 'surat_masuk_cibeber/' : 'surat_keluar_cibeber/';
+    if (confirm("Yakin ingin menghapus catatan surat beserta file arsipnya dari buku register?")) {
+      db.ref(path + key).remove();
+    }
+  }
+
+  function exportCSVMasuk() {
+    if (semuaMasuk.length === 0) return alert("Belum ada data surat masuk untuk diunduh.");
+    const sorted = [...semuaMasuk].sort((a, b) => (parseInt(a.noAgenda) || 0) - (parseInt(b.noAgenda) || 0));
+    let csv = "No Urut Agenda,Tanggal Penerimaan,Nomor Surat Masuk,Tanggal Surat Masuk,Pengirim/Instansi Asal,Isi Singkat/Perihal,Tujuan/Disposisi,Keterangan,Status Arsip Digital\n";
+    sorted.forEach(s => {
+      const statusFile = s.arsipNama ? `Ada (${s.arsipNama})` : "Belum Ada";
+      csv += `"${s.noAgenda}","${s.tglTerima || ''}","${s.nomorSurat}","${s.tglSurat || ''}","${s.pengirim}","${s.perihal}","${s.disposisi}","${s.keterangan || ''}","${statusFile}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Buku_Register_Surat_Masuk_Cibeber_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+
+  function exportCSVKeluar() {
+    if (semuaKeluar.length === 0) return alert("Belum ada data surat keluar untuk diunduh.");
+    const sorted = [...semuaKeluar].sort((a, b) => (parseInt(a.noAgenda) || 0) - (parseInt(b.noAgenda) || 0));
+    let csv = "No Urut Agenda,Kode Klasifikasi,Nomor Surat Keluar,Tanggal Surat Keluar,Ditujukan Kepada,Isi Singkat/Perihal,Penanda Tangan,Keterangan,Status Arsip Digital\n";
+    sorted.forEach(s => {
+      const statusFile = s.arsipNama ? `Ada (${s.arsipNama})` : "Belum Ada";
+      csv += `"${s.noAgenda}","${s.klasifikasi || ''}","${s.nomorSurat}","${s.tglSurat || ''}","${s.tujuan}","${s.perihal}","${s.penandaTangan || ''}","${s.keterangan || ''}","${statusFile}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Buku_Register_Surat_Keluar_Cibeber_${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+  }
+</script>
+
+</body>
+</html>
